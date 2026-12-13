@@ -1,6 +1,6 @@
 # Calculator API
 
-A small FastAPI service with addition and subtraction endpoints.
+A small FastAPI service with addition, subtraction, multiplication, and division endpoints.
 
 ## Setup
 
@@ -56,6 +56,46 @@ Response:
 }
 ```
 
+## Multiply two numbers
+
+Send a `POST` request to `/multiply`:
+
+```json
+{
+  "a": 6,
+  "b": 7
+}
+```
+
+Response:
+
+```json
+{
+  "result": 42
+}
+```
+
+## Divide two numbers
+
+Send a `POST` request to `/divide`:
+
+```json
+{
+  "a": 10,
+  "b": 2
+}
+```
+
+Response:
+
+```json
+{
+  "result": 5
+}
+```
+
+The API returns `400 Bad Request` if `b` is zero.
+
 ## Run tests
 
 ```powershell
@@ -71,10 +111,13 @@ app/
     routes.py       # HTTP endpoint and request/response models
   services/
     addition.py     # Addition logic
-    subtraction.py  # Subtraction logic
+    division.py     # Division logic
+    multiplication.py  # Multiplication logic
+    subtraction.py     # Subtraction logic
   main.py           # FastAPI application
 tests/
-  test_subtraction.py  # Subtraction API tests
+  test_division.py  # Division API tests
+  test_multiplication.py  # Multiplication API tests
 requirements.txt
 requirements-dev.txt
 ```
