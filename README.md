@@ -1,6 +1,6 @@
 # Calculator API
 
-A small FastAPI service with addition and subtraction endpoints.
+A small FastAPI service with addition, subtraction, and multiplication endpoints.
 
 ## Setup
 
@@ -56,6 +56,25 @@ Response:
 }
 ```
 
+## Multiply two numbers
+
+Send a `POST` request to `/multiply`:
+
+```json
+{
+  "a": 6,
+  "b": 7
+}
+```
+
+Response:
+
+```json
+{
+  "result": 42
+}
+```
+
 ## Run tests
 
 ```powershell
@@ -71,10 +90,11 @@ app/
     routes.py       # HTTP endpoint and request/response models
   services/
     addition.py     # Addition logic
-    subtraction.py  # Subtraction logic
+    multiplication.py  # Multiplication logic
+    subtraction.py     # Subtraction logic
   main.py           # FastAPI application
 tests/
-  test_subtraction.py  # Subtraction API tests
+  test_multiplication.py  # Multiplication API tests
 requirements.txt
 requirements-dev.txt
 ```
